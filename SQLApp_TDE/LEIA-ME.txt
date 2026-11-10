@@ -1,0 +1,4 @@
+1. No projeto SQLApp_TDE_TDE, instale os pacotes NuGet: sqlite-net-pcl e SQLiteNetExtensions.Async.
+2. Copie as pastas Model, ModelView e View e os arquivos AppShell.xaml e AppShell.xaml.cs
+   para a pasta que contém o SQLApp_TDE_TDE.csproj, substituindo os AppShell existentes.
+3. Limpe e recompile a solução. A primeira tela deve ser "Menu Principal".

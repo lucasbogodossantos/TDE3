@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SQLApp_TDE.View.ClientePage"
+             Title="Cadastro de Clientes">
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="10">
+            <Label Text="Código do Cliente:"/>
+            <HorizontalStackLayout Spacing="10">
+                <Entry x:Name="txCodigo" Placeholder="Código" Keyboard="Numeric" WidthRequest="120"/>
+                <Button x:Name="btConsultar" Text="Consultar" Clicked="btConsultar_Clicked"/>
+                <Button x:Name="btLimpar" Text="Limpar" Clicked="btLimpar_Clicked"/>
+            </HorizontalStackLayout>
+
+            <Label Text="Nome:"/>
+            <Entry x:Name="txNome" Placeholder="Nome do cliente" MaxLength="50"/>
+            <Label Text="RG:"/>
+            <Entry x:Name="txRG" Placeholder="Somente números" Keyboard="Numeric" MaxLength="10"/>
+            <Label Text="Telefone:"/>
+            <Entry x:Name="txTelefone" Placeholder="(54)99999-9999" Keyboard="Telephone" MaxLength="14"/>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Button x:Name="btIncluir" Text="Incluir" Clicked="btIncluir_Clicked"/>
+                <Button x:Name="btAlterar" Text="Alterar" Clicked="btAlterar_Clicked"/>
+                <Button x:Name="btExcluir" Text="Excluir" Clicked="btExcluir_Clicked"/>
+            </HorizontalStackLayout>
+
+            <Picker x:Name="pkOrdem" Title="Ordenar Por" SelectedIndexChanged="pkOrdem_SelectedIndexChanged">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>A - Z</x:String>
+                        <x:String>Z - A</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <SearchBar x:Name="sbBusca" Placeholder="Buscar por nome..." TextChanged="sbBusca_TextChanged"/>
+
+            <RefreshView x:Name="rvLista" Refreshing="rvLista_Refreshing" HeightRequest="300">
+                <CollectionView x:Name="lvLista" SelectionMode="Single" SelectionChanged="lvLista_SelectionChanged">
+                    <CollectionView.Header>
+                        <Grid ColumnDefinitions="50,*,100,120" BackgroundColor="DarkGray" Padding="5">
+                            <Label Grid.Column="0" Text="COD" FontAttributes="Bold"/>
+                            <Label Grid.Column="1" Text="NOME" FontAttributes="Bold"/>
+                            <Label Grid.Column="2" Text="RG" FontAttributes="Bold"/>
+                            <Label Grid.Column="3" Text="TELEFONE" FontAttributes="Bold"/>
+                        </Grid>
+                    </CollectionView.Header>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="50,*,100,120" Padding="5">
+                                <Label Grid.Column="0" Text="{Binding CodigoCliente}"/>
+                                <Label Grid.Column="1" Text="{Binding Nome}"/>
+                                <Label Grid.Column="2" Text="{Binding RG}"/>
+                                <Label Grid.Column="3" Text="{Binding Telefone}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
